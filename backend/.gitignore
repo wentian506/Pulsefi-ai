@@ -1,0 +1,13 @@
+__pycache__/
+*.pyc
+.env
+firebase-service-account.json
+gcp-vision-service-account.json
+venv/
+.DS_Store
+
+# Trained model files are gitignored (they're build output, not source).
+# Railway's nixpacks.toml runs `python -m app.ml.train` automatically on
+# every deploy, so nothing needs to be committed here for that host.
+# See app/ml/models_store/README.md.
+app/ml/models_store/*.pkl

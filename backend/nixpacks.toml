@@ -1,0 +1,13 @@
+# Railway reads this automatically. Installs the Tesseract OCR system
+# binary (Python's pytesseract package alone only calls out to it -- the
+# binary itself has to come from apt), then installs Python deps and trains
+# the ML models as part of the build, so the app is ready to serve real
+# predictions the moment it starts.
+[phases.setup]
+aptPkgs = ["tesseract-ocr"]
+
+[phases.build]
+cmds = ["pip install -r requirements.txt", "python -m app.ml.train"]
+
+[start]
+cmd = "uvicorn app.main:app --host 0.0.0.0 --port $PORT"

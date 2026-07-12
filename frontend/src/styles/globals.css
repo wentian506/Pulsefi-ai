@@ -1,0 +1,57 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --font-display: 'Space Grotesk', sans-serif;
+  --font-body: 'Inter', sans-serif;
+  --font-mono: 'JetBrains Mono', monospace;
+  --secondary-rgb: 26, 188, 156;
+  --accent-rgb: 243, 156, 18;
+  --danger-rgb: 240, 67, 90;
+}
+
+body {
+  background:
+    radial-gradient(ellipse 900px 500px at 15% -10%, rgba(11,110,79,.35), transparent 60%),
+    radial-gradient(ellipse 700px 500px at 110% 10%, rgba(26,188,156,.14), transparent 60%),
+    #070B0D;
+  color: #EEF5F3;
+  font-family: var(--font-body);
+}
+
+::-webkit-scrollbar { width: 8px; height: 8px; }
+::-webkit-scrollbar-thumb { background: rgba(255,255,255,.12); border-radius: 8px; }
+
+.glass {
+  background: rgba(255,255,255,.045);
+  border: 1px solid rgba(255,255,255,.09);
+  border-radius: 18px;
+  backdrop-filter: blur(20px);
+}
+
+.pulse-card { position: relative; }
+.pulse-card::after {
+  content: '';
+  position: absolute; inset: 0; border-radius: inherit; pointer-events: none;
+  animation: pulseGlow 3.4s ease-in-out infinite;
+}
+@keyframes pulseGlow {
+  0%,100% { box-shadow: 0 0 0 0 rgba(var(--glow,26,188,156),0), 0 0 0 1px rgba(var(--glow,26,188,156),.12) inset; }
+  50% { box-shadow: 0 0 26px 2px rgba(var(--glow,26,188,156),.16), 0 0 0 1px rgba(var(--glow,26,188,156),.22) inset; }
+}
+
+.badge { display:inline-flex; align-items:center; gap:6px; padding:4px 10px; border-radius:999px; font-size:11.5px; font-weight:600; }
+.badge.strong { background:rgba(var(--secondary-rgb),.14); color:#1ABC9C; border:1px solid rgba(var(--secondary-rgb),.3); }
+.badge.moderate { background:rgba(var(--accent-rgb),.14); color:#F39C12; border:1px solid rgba(var(--accent-rgb),.3); }
+.badge.risk { background:rgba(var(--danger-rgb),.14); color:#F0435A; border:1px solid rgba(var(--danger-rgb),.3); }
+
+.dot { width:7px; height:7px; border-radius:50%; display:inline-block; }
+.dot.strong { background:#1ABC9C; box-shadow:0 0 8px #1ABC9C; }
+.dot.moderate { background:#F39C12; box-shadow:0 0 8px #F39C12; }
+.dot.risk { background:#F0435A; box-shadow:0 0 8px #F0435A; }
+
+@keyframes orgSway { 0%,100% { transform: rotate(-1.5deg); } 50% { transform: rotate(1.5deg); } }
+@keyframes dnaSway { 0%,100% { transform: scaleX(1); } 50% { transform: scaleX(.88); } }
+@keyframes sweepRot { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+@keyframes hotPulse { 0%,100% { box-shadow:0 0 0 0 rgba(240,67,90,.5);} 50% { box-shadow:0 0 10px 3px rgba(240,67,90,.5);} }

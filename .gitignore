@@ -1,0 +1,19 @@
+# --- Python / backend ---
+backend/venv/
+backend/__pycache__/
+backend/**/__pycache__/
+backend/*.pyc
+backend/.env
+backend/firebase-service-account.json
+backend/gcp-vision-service-account.json
+backend/app/ml/models_store/*.pkl
+
+# --- Node / frontend ---
+frontend/node_modules/
+frontend/.next/
+frontend/.env.local
+frontend/next-env.d.ts
+
+# --- OS ---
+.DS_Store
+Thumbs.db

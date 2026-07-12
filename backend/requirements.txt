@@ -1,0 +1,39 @@
+# --- Web framework ---
+fastapi==0.115.0
+uvicorn[standard]==0.30.6
+python-multipart==0.0.9
+pydantic==2.9.2
+pydantic-settings==2.5.2
+
+# --- Database (Postgres via Supabase) ---
+sqlalchemy==2.0.35
+psycopg2-binary==2.9.9
+
+# --- Auth (Supabase JWT verification) ---
+PyJWT==2.9.0
+cryptography==43.0.3
+
+# --- Supabase (Auth + Storage admin client) ---
+supabase==2.9.1
+
+# --- ML / AI ---
+numpy==1.26.4
+pandas==2.2.2
+scikit-learn==1.5.2
+xgboost==2.1.1
+shap==0.46.0
+joblib==1.4.2
+
+# --- OCR (Tesseract -- default; Railway installs the system binary via
+# nixpacks.toml, so this works out of the box there) ---
+pytesseract==0.3.10
+Pillow==10.4.0
+
+# --- OCR (Google Vision -- optional alternative, set USE_GOOGLE_VISION=true) ---
+google-cloud-vision==3.7.4
+
+# --- PDF report generation ---
+reportlab==4.2.2
+
+# --- Utilities ---
+python-dotenv==1.0.1
